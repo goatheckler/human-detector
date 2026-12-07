@@ -17,20 +17,37 @@
   "platformAutomerge": false,
   "ignoreTests": false,
   "dependencyDashboard": true,
-  "labels": ["dependencies", "auto-release"],
+  "labels": [
+    "dependencies",
+    "auto-release"
+  ],
   "packageRules": [
     {
       "description": "Auto-merge non-major updates that pass tests",
-      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
       "automerge": true,
       "groupName": "all dependencies"
     },
     {
       "description": "Require manual approval for major updates via Dependency Dashboard",
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "dependencyDashboardApproval": true,
       "automerge": false,
       "groupName": "major dependencies"
+    },
+    {
+      "description": "Hold Python below 3.15: opencv-python ships no cp315 wheels, so ultralytics (and numpy<2.5 pins) force sdist builds that fail on the compiler-less CI runner (see PR #221 Tests failures). Revisit when opencv-python publishes cp315 manylinux wheels.",
+      "matchPackageNames": [
+        "python-version",
+        "python"
+      ],
+      "allowedVersions": "<3.15"
     }
   ]
 }
