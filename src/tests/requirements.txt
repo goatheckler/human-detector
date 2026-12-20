@@ -1,13 +1,4 @@
-fastapi==0.119.1
-uvicorn[standard]==0.38.0
-pillow>=11.0.0
-pydantic==2.12.3
-pydantic-settings==2.11.0
-ultralytics>=8.3.0
-numpy==2.3.4
-pytest==8.4.2
-httpx==0.28.1
-python-multipart==0.0.20
-pytest-playwright==0.6.2
-streamlit==1.40.2
-requests==2.32.3
+# Test requirements. App dependencies are mirrored from the backend file so CI
+# always installs the exact production pins (Renovate-managed) and this file can
+# never drift again. pip resolves -r paths relative to this file.
+-r ../backend/requirements.txt
