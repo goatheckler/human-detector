@@ -3,7 +3,7 @@ uvicorn[standard]==0.58.0
 pillow==12.3.0
 pydantic==2.14.4
 pydantic-settings==2.16.4
-ultralytics>=8.4.253
+ultralytics>=8.4.254
 numpy==2.5.5
 pytest==8.4.2
 httpx==0.29.0
