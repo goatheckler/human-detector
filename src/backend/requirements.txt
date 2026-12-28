@@ -1,9 +1,9 @@
-fastapi==0.168.5
+fastapi==0.169.1
 uvicorn[standard]==0.58.0
 pillow==12.3.0
 pydantic==2.14.4
 pydantic-settings==2.16.4
-ultralytics>=8.4.262
+ultralytics>=8.4.263
 numpy==2.5.5
 pytest==8.4.2
 httpx==0.29.0
